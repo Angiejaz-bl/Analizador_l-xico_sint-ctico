@@ -1,0 +1,10 @@
+id|nombre|creditos
+1|Compiladores|5
+2|Algoritmos|4
+1|Compiladores|5
+2|Algoritmos|4
+1|Compiladores|5
+2|Algoritmos|4
+3|Bases de Datos|4
+4|Redes|3
+5|Programacion Web|4

@@ -1,0 +1,7 @@
+id|nombre
+1|Sistema
+1|Sistema
+1|Sistema Web
+2|App Movil
+3|Base de Datos
+4|Inteligencia Artificial

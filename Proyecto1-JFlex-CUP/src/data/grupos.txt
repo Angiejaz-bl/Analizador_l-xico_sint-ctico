@@ -1,0 +1,7 @@
+id|nombre
+1|Grupo A
+1|Grupo A
+2|Grupo B
+3|Grupo C
+4|Grupo D
+5|Grupo E

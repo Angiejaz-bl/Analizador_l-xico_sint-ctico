@@ -1,0 +1,4 @@
+id|nombre|edad|score|
+5|Carlos|24|87.50
+3|Luis|21|88.00
+3|Luis|21|88.00

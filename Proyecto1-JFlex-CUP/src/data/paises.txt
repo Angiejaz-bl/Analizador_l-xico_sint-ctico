@@ -1,0 +1,7 @@
+id|nombre
+1|Guatemala
+1|Guatemala
+2|Mexico
+3|El Salvador
+4|Honduras
+5|Costa Rica

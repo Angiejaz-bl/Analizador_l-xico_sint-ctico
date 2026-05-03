@@ -1,0 +1,7 @@
+id|nombre
+1|Administrador
+1|Administrador
+2|Usuario
+3|Invitado
+4|Moderador
+5|Supervisor

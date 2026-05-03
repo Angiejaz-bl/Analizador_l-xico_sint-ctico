@@ -1,0 +1,9 @@
+id|nombre|precio|
+1|Laptop|7500.00
+2|Mouse|150.00
+1|Laptop|7500.00
+1|Laptop|7500.00
+2|Mouse|150.00
+3|Teclado|250.00
+4|Monitor|3500.00
+5|Audifonos|180.00

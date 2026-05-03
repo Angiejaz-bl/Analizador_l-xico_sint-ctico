@@ -1,0 +1,6 @@
+id|nombre
+1|Carlos Lopez
+2|Pedro Ramirez
+3|Laura Martinez
+4|Diego Fernandez
+5|Sofia Castro

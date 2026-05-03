@@ -1,0 +1,7 @@
+id|nombre
+1|Central
+1|Zona 1
+2|Zona 10
+3|Zona 4
+4|Zona 15
+5|Zona 7

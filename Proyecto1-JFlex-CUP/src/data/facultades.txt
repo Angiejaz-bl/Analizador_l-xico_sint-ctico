@@ -1,0 +1,6 @@
+id|nombre
+1|Ingenieria
+2|Ciencias Economicas
+3|Arquitectura
+4|Medicina
+5|Humanidades

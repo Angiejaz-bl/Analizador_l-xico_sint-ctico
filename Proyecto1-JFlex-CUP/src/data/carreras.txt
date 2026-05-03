@@ -1,0 +1,7 @@
+id|nombre
+1|Ingenieria
+1|Ingenieria en Sistemas
+2|Ingenieria Civil
+3|Administracion
+4|Arquitectura
+5|Medicina

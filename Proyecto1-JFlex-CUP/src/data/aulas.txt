@@ -1,0 +1,8 @@
+id|nombre
+1|Aula 101
+1|Aula 101
+1|Aula 101
+2|Aula 102
+3|Laboratorio 1
+4|Laboratorio 2
+5|Auditorio

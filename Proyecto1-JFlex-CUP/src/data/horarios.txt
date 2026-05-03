@@ -1,0 +1,6 @@
+id|descripcion
+1|Lunes 8-10
+2|Martes 10-12
+3|Miercoles 14-16
+4|Jueves 8-10
+5|Viernes 15-17

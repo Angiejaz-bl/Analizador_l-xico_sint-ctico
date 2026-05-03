@@ -1,0 +1,7 @@
+id|nombre|salario|depto_id
+2|Lucia|3200.00|1
+1|Mario|3000.00|1
+2|Lucia|3200.00|1
+3|Pedro|2800.00|2
+4|Rosa|3100.00|2
+5|Jorge|3500.00|1

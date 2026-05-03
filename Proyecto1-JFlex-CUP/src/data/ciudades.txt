@@ -1,0 +1,8 @@
+id|nombre
+1|Guatemala
+1|Guatemala
+1|Guatemala
+2|Antigua
+3|Quetzaltenango
+4|Escuintla
+5|Huehuetenango

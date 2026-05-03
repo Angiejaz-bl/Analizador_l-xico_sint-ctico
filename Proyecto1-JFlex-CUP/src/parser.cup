@@ -1,0 +1,168 @@
+import java_cup.runtime.*;
+
+parser code {:
+    public boolean hayErrores = false;
+    public String errorMensaje = "";
+
+    @Override
+    public void report_error(String message, Object info) {
+        hayErrores = true;
+        if (info instanceof Symbol) {
+            Symbol s = (Symbol) info;
+            errorMensaje = "Error sintáctico en línea " + (s.left + 1) +
+                           ", columna " + (s.right + 1);
+        } else {
+            errorMensaje = "Error sintáctico";
+        }
+    }
+
+    @Override
+    public void report_fatal_error(String message, Object info) {
+        hayErrores = true;
+        report_error(message, info);
+        throw new RuntimeException(errorMensaje);
+    }
+:};
+
+/* TERMINALES */
+terminal CREATE, TABLE, SELECT, FROM, WHERE;
+terminal UPDATE, SET;
+terminal INSERT, INTO, VALUES;
+terminal CONTEO;
+
+terminal AS, SUM, INNER, JOIN, ON, GROUP, BY, ORDER, DESC, ASC, LIMIT;
+
+terminal INT_TYPE, VARCHAR_TYPE, DECIMAL_TYPE, DATETIME_TYPE;
+terminal PRIMARY, KEY, FOREIGN, REFERENCES;
+
+terminal LPAREN, RPAREN, COMMA, SEMICOLON, STAR, EQUALS, DOT;
+
+terminal String ID, STRING;
+terminal Integer NUM;
+terminal Double DECIMAL_NUM;
+
+/* NO TERMINALES */
+non terminal inicio, lista_sentencias, sentencia;
+non terminal create_stmt, select_stmt, insert_stmt, update_stmt;
+
+non terminal definiciones, definicion, tipo_dato, key_constraint, fk_constraint;
+non terminal valores, valor, order_dir;
+non terminal select_item_list, select_item, condition, field_ref;
+non terminal join_clause, opt_where, opt_group_by, opt_order_by, opt_limit;
+non terminal lista_columnas;
+non terminal from_clause;
+
+/* INICIO */
+start with inicio;
+
+/* PRODUCCIONES */
+inicio ::= sentencia
+         ;
+
+sentencia ::= create_stmt
+            | select_stmt
+            | insert_stmt
+            | update_stmt
+            ;
+
+/* CREATE TABLE - CORREGIDO */
+create_stmt ::= CREATE TABLE ID LPAREN definiciones RPAREN
+              ;
+
+definiciones ::= definicion
+               | definicion COMMA definiciones
+               ;
+
+definicion ::= ID tipo_dato
+             | ID tipo_dato PRIMARY KEY
+             | PRIMARY KEY LPAREN ID RPAREN
+             | FOREIGN KEY LPAREN ID RPAREN REFERENCES ID LPAREN ID RPAREN
+             ;
+
+tipo_dato ::= INT_TYPE
+            | VARCHAR_TYPE LPAREN NUM RPAREN
+            | DECIMAL_TYPE LPAREN NUM COMMA NUM RPAREN
+            | DATETIME_TYPE
+            ;
+
+/* SELECT  */
+select_stmt ::= SELECT STAR FROM from_clause join_clause opt_where opt_group_by opt_order_by opt_limit
+              | SELECT select_item_list FROM from_clause join_clause opt_where opt_group_by opt_order_by opt_limit
+              | SELECT CONTEO LPAREN STAR RPAREN FROM from_clause
+              ;
+
+from_clause ::= ID
+              | ID ID
+              ;
+
+select_item_list ::= select_item
+                   | select_item COMMA select_item_list
+                   ;
+
+select_item ::= field_ref
+              | field_ref AS ID
+              | SUM LPAREN field_ref RPAREN
+              | SUM LPAREN field_ref RPAREN AS ID
+              ;
+
+field_ref ::= ID
+            | ID DOT ID
+            ;
+
+join_clause ::= INNER JOIN from_clause ON condition
+              | JOIN from_clause ON condition
+              |
+              ;
+
+opt_where ::= WHERE condition
+            |
+            ;
+
+opt_group_by ::= GROUP BY field_ref
+               |
+               ;
+
+opt_order_by ::= ORDER BY field_ref order_dir
+               |
+               ;
+
+order_dir ::= DESC
+            | ASC
+            |
+            ;
+
+opt_limit ::= LIMIT NUM
+            |
+            ;
+
+condition ::= field_ref EQUALS STRING
+            | field_ref EQUALS NUM
+            | field_ref EQUALS DECIMAL_NUM
+            | field_ref EQUALS field_ref
+            | LPAREN condition RPAREN
+            ;
+
+/* INSERT - AGREGADO INSERT SELECT */
+insert_stmt ::= INSERT INTO ID VALUES LPAREN valores RPAREN
+              | INSERT INTO ID LPAREN lista_columnas RPAREN VALUES LPAREN valores RPAREN
+              | INSERT INTO ID select_stmt
+              | INSERT INTO ID LPAREN lista_columnas RPAREN select_stmt
+              ;
+
+lista_columnas ::= ID
+                 | ID COMMA lista_columnas
+                 ;
+
+valores ::= valor
+          | valor COMMA valores
+          ;
+
+valor ::= NUM
+        | DECIMAL_NUM
+        | STRING
+        ;
+
+/* UPDATE */
+update_stmt ::= UPDATE ID SET ID EQUALS valor
+              | UPDATE ID SET ID EQUALS valor WHERE condition
+              ;

@@ -1,0 +1,6 @@
+id|nombre
+1|admin
+2|jperez
+3|mgomez
+4|cramos
+5|atorres

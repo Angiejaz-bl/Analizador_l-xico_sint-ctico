@@ -1,0 +1,5 @@
+id|nombre
+1|IT
+2|Ventas
+3|Marketing
+4|Finanzas
